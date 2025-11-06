@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hang Bui | MBA Candidate | Healthcare Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #DC143C;
+            --dark-red: #B22222;
+            --light-red: #FF6B6B;
+            --white: #FFFFFF;
+            --off-white: #FAFAFA;
+            --dark-gray: #2C2C2C;
+            --light-gray: #666666;
+            --border-gray: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-red);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-red);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 100%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-gray);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-red);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--off-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-gray);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background-color: var(--white);
+            padding: 2rem;
+            border-left: 4px solid var(--primary-red);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Education Section */
+        .education-item {
+            background-color: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-red);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .education-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .education-title {
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-institution {
+            color: var(--primary-red);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .education-date {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .education-details {
+            margin-top: 1rem;
+        }
+
+        .education-details p {
+            margin-bottom: 0.5rem;
+            color: var(--light-gray);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--off-white);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background-color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-card p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Certifications Section */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-red);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .cert-item h3 {
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cert-item .issuer {
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-item .date {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        .in-progress {
+            color: var(--primary-red);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--off-white);
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover {
+            color: var(--primary-red);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>HANG BUI</h1>
+        <p class="subtitle">MBA Candidate | Healthcare Technology | Data-Driven Strategist</p>
+        <p class="tagline">
+            Transforming data into actionable strategies at the intersection of healthcare technology, 
+            analytics, and human-centered consulting. Seeking summer internship opportunities with 
+            leading consulting firms.
+        </p>
+        <a href="#contact" class="cta-button">Let's Connect</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">ABOUT</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    I am an MBA candidate in Healthcare Technology with a unique foundation in retail analytics, 
+                    hospital operations, and behavioral coaching. In the Generative AI era, I specialize in 
+                    translating complex data into actionable strategies that drive meaningful impact.
+                </p>
+                <p>
+                    My approach combines data fluency with deep operational experience and human insight. 
+                    I excel at asking better questions and guiding teams to turn analytics into real-world 
+                    solutions that matter.
+                </p>
+            </div>
+            <div class="highlight-box">
+                <h3>Why I'm a Strong Fit for Consulting</h3>
+                <p>
+                    <strong>Data-Driven Problem Solving:</strong> Proven ability to analyze complex datasets 
+                    and extract strategic insights.<br><br>
+                    <strong>Operational Excellence:</strong> Hands-on experience in healthcare and retail 
+                    operations with a focus on process optimization.<br><br>
+                    <strong>Human-Centered Approach:</strong> ICF-certified coach with expertise in behavioral 
+                    change and team dynamics.<br><br>
+                    <strong>Strategic Thinking:</strong> MBA coursework in strategic finance, operations, 
+                    and economic evaluation with a global perspective.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">EDUCATION</h2>
+        
+        <div class="education-item">
+            <div class="education-header">
+                <div>
+                    <h3 class="education-title">MBA in Healthcare Technology</h3>
+                    <p class="education-institution">Massachusetts College of Pharmacy and Health Science (MCPHS)</p>
+                </div>
+                <div class="education-date">Sep 2025 - May 2027</div>
+            </div>
+            <div class="education-details">
+                <span class="badge">Scholarship Recipient</span>
+                <span class="badge">USD $10,000</span>
+                <p><strong>Awarded Scholarship</strong> for academic excellence and community contribution</p>
+                <p><strong>Relevant Coursework:</strong> Applied Data Science & Business Analytics, Strategic Finance for Health Technology, Management Science: Operations, Economic Evaluation: Global Perspectives</p>
+            </div>
+        </div>
+
+        <div class="education-item">
+            <div class="education-header">
+                <div>
+                    <h3 class="education-title">Bachelor in Marketing</h3>
+                    <p class="education-institution">Western Sydney University</p>
+                </div>
+                <div class="education-date">Sep 2018 - Apr 2022</div>
+            </div>
+            <div class="education-details">
+                <p><strong>GPA:</strong> 3.04/4.0</p>
+                <p><strong>ASEAN Scholarship 50%</strong> of Western Sydney University in 2018 for academic excellence</p>
+                <p><strong>Relevant Coursework (Distinction):</strong> Leadership and Entrepreneurship, Strategic Marketing Management, Enterprise Innovation and Markets, Design Thinking for Creativity</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2 class="section-title">CORE COMPETENCIES</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <h3>Data Analytics</h3>
+                <p>Applied Data Science, Business Analytics, Statistical Analysis, Data-Driven Decision Making</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">💼</div>
+                <h3>Strategic Consulting</h3>
+                <p>Strategic Finance, Economic Evaluation, Operations Management, Market Analysis</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🏥</div>
+                <h3>Healthcare Operations</h3>
+                <p>Hospital Operations, Healthcare Technology, Process Optimization, Lean Six Sigma</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🤝</div>
+                <h3>Leadership & Coaching</h3>
+                <p>ICF-Certified Coaching, Team Dynamics, Behavioral Change, Stakeholder Management</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">☁️</div>
+                <h3>Technology</h3>
+                <p>AWS Cloud Services, Healthcare IT Systems, Digital Transformation</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3>Global Perspective</h3>
+                <p>Cross-Cultural Communication, International Business, Global Market Analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2 class="section-title">CERTIFICATIONS</h2>
+        <div class="cert-grid">
+            <div class="cert-item">
+                <h3>ICF Certified Coach (Level ACC)</h3>
+                <p class="issuer">International Coaching Federation</p>
+                <p class="date">Sep 2023</p>
+            </div>
+            <div class="cert-item">
+                <h3>Level 1 & 2 Coaching Training</h3>
+                <p class="issuer">Life Coaching Vietnam</p>
+                <p class="date">Oct 2021 - Apr 2022</p>
+            </div>
+            <div class="cert-item">
+                <h3>Introduction to Psychology</h3>
+                <p class="issuer">Minerva Edu Vietnam</p>
+                <p class="date">Feb 2022</p>
+            </div>
+            <div class="cert-item">
+                <h3>Lean Six Sigma Green Belt</h3>
+                <p class="issuer">IASSC</p>
+                <p class="date in-progress">In Progress - Expected 2026</p>
+            </div>
+            <div class="cert-item">
+                <h3>AWS Certified Cloud Practitioner</h3>
+                <p class="issuer">Amazon Web Services</p>
+                <p class="date in-progress">In Progress - Expected 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">LET'S CONNECT</h2>
+        <p style="font-size: 1.1rem; color: var(--light-gray); margin-bottom: 2rem;">
+            I'm actively seeking summer internship opportunities for 2026. Let's discuss how I can contribute to your team.
+        </p>
+        <div class="contact-info">
+            <a href="tel:+16178200162" class="contact-item">
+                <span>📞</span>
+                <span>(+1) 617 820 0162</span>
+            </a>
+            <a href="mailto:hangbui.catherine@gmail.com" class="contact-item">
+                <span>✉️</span>
+                <span>hangbui.catherine@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/hangbui-catherine" target="_blank" class="contact-item">
+                <span>💼</span>
+                <span>LinkedIn Profile</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Hang Bui. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">MBA Candidate | Healthcare Technology | MCPHS</p>
+    </footer>
+</body>
+</html>
+
